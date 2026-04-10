@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>WCI DJAGBLE - Petit Cash</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+    <!-- Link to separate CSS file -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="spinner"></div>
+  <div>Generating PDF... Please wait</div>
+</div>
+
+<div class="container">
+  <h2>WCI DJAGBLE - Petit Cash</h2>
+  
+  <div class="current-month">
+    <strong>📅 Receipt Date:</strong> 
+    <input type="date" id="receiptDateInput" class="date-input">
+    | 
+    <strong>🔢 Next Receipt #:</strong> <span id="nextNumber">1</span>
+  </div>
+
+  <!-- Custom Start Number Section -->
+  <div class="custom-number-box">
+    <label>🔢 Set Custom Start Number:</label>
+    <input type="number" id="customStartInput" placeholder="e.g. 1000">
+    <button class="btn-set" onclick="setCustomStartNumber()">Set & Continue</button>
+    <small class="helper-text">Leave empty to continue automatically</small>
+  </div>
+
+  <!-- Format Selection -->
+  <div class="format-section">
+    <h4>🎨 Choose Format</h4>
+    <div class="format-options">
+      <button class="format-btn active" onclick="selectFormat('format1')">🔵 Classic Blue</button>
+      <button class="format-btn" onclick="selectFormat('format2')">🟢 Professional Green</button>
+      <button class="format-btn" onclick="selectFormat('format3')">🟡 Elegant Gold</button>
+      <button class="format-btn" onclick="selectFormat('format4')">⚫ Minimal Black</button>
+    </div>
+  </div>
+
+  <!-- Entries -->
+  <div id="entries">
+    <h3>📋 Receipt 1 of 3</h3>
+    <div class="entry-group">
+      <input type="text" placeholder="Name of Receiver" class="name" id="name1">
+      <input type="number" placeholder="Amount (FCFA)" class="amount" id="amount1">
+      <input type="text" placeholder="Purpose / Description" class="purpose" id="purpose1">
+    </div>
+    
+    <h3>📋 Receipt 2 of 3</h3>
+    <div class="entry-group">
+      <input type="text" placeholder="Name of Receiver" class="name" id="name2">
+      <input type="number" placeholder="Amount (FCFA)" class="amount" id="amount2">
+      <input type="text" placeholder="Purpose / Description" class="purpose" id="purpose2">
+    </div>
+    
+    <h3>📋 Receipt 3 of 3</h3>
+    <div class="entry-group">
+      <input type="text" placeholder="Name of Receiver" class="name" id="name3">
+      <input type="number" placeholder="Amount (FCFA)" class="amount" id="amount3">
+      <input type="text" placeholder="Purpose / Description" class="purpose" id="purpose3">
+    </div>
+  </div>
+
+  <!-- Buttons -->
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="generatePreview()">👁️ Preview</button>
+    <button class="btn btn-success" onclick="generatePDF()">📄 Generate PDF</button>
+    <button class="btn btn-warning" onclick="exportData()">💾 Export</button>
+    <button class="btn btn-secondary" onclick="document.getElementById('importFile').click()">📁 Import</button>
+    <button class="btn btn-danger" onclick="resetCounter()">🔄 Reset Counter</button>
+    <input type="file" id="importFile" style="display:none" accept=".json" onchange="importData(event)">
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <!-- Preview Section -->
+  <div class="preview-section">
+    <h3>📋 Preview</h3>
+    <div class="preview-container" id="previewContainer">
+      <div class="empty-state">Fill entries and click "Preview"</div>
+    </div>
+  </div>
+
+  <!-- History -->
+  <div class="history-section">
+    <h4>📜 Recent History <button class="btn btn-danger btn-small" onclick="clearHistory()">Clear</button></h4>
+    <div class="history-list" id="historyList"></div>
+  </div>
+</div>
+
+<!-- Link to separate Javascript file -->
+<script src="script.js"></script>
+
+
+</body>
+</html>
